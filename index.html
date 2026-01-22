@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sekai Original Games Version 4.0 2026 (Games 151-166)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+        }
+        
+        .games-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px;
+        }
+        
+        .game-row {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .game-row:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-row td {
+            padding: 15px;
+            border: none;
+        }
+        
+        .game-row td:first-child {
+            border-radius: 15px 0 0 15px;
+        }
+        
+        .game-row td:last-child {
+            border-radius: 0 15px 15px 0;
+        }
+        
+        .game-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4ecdc4;
+            text-align: center;
+            width: 80px;
+        }
+        
+        .game-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+            transition: all 2s ease;
+            cursor: pointer;
+        }
+        
+        .game-image:hover {
+            filter: hue-rotate(90deg) saturate(150%);
+            box-shadow: 0 0 20px #4ecdc4, 0 0 40px #45b7d1;
+            transform: scale(1.05);
+        }
+        
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .game-title a {
+            color: #ff6b6b;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .game-title a:hover {
+            color: #ff8787;
+            text-shadow: 0 0 10px #ff6b6b;
+        }
+        
+        .game-description {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+        }
+        
+        .play-button {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+        }
+        
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .voice-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .games-table {
+                font-size: 0.9rem;
+            }
+            
+            .game-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sekai Original Games</h1>
+            <p class="subtitle">Version 4.0 2026 - Games 151-166</p>
+        </header>
+        
+        <main>
+            <table class="games-table">
+                <tbody id="games-container">
+                    <!-- Games will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </main>
+        
+        <footer>
+            <p>© 2026 Sekai Original Games. Lahat ng karapatan ay nakalaan.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Game data
+        const games = [
+            {
+                id: 151,
+                title: "Mystic Adventure",
+                description: "Isang mahiwagang paglalakbay sa mundo ng fantasy.",
+                image: "https://picsum.photos/seed/game151/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/19d43bdd-c775-4ecc-8290-e44adbc4b658?fromPage=share&orientation=auto&deep_link_value=g3_game_19d43bdd-c775-4ecc-8290-e44adbc4b658_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPeyHpleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 152,
+                title: "Space Odyssey",
+                description: "Galaktikong paglalakbay sa kalawakan.",
+                image: "https://picsum.photos/seed/game152/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/666e428f-23d6-474d-80de-b2e93fa8a3ec?fromPage=share&orientation=auto&deep_link_value=g3_game_666e428f-23d6-474d-80de-b2e93fa8a3ec_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPeyIdleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvCm4Hghq9c0p6B5ukAc4FjS42J3Pi2JW8rQcIp_mXYSeNxLvJJHAjNTDfJN_aem_CAZGKqaz42RY4dJn66UQkA"
+            },
+            {
+                id: 153,
+                title: "Dragon's Quest",
+                description: "Hanapin ang mga legendary dragon.",
+                image: "https://picsum.photos/seed/game153/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/15c98ab9-0c9d-4585-97f2-d0ea2f8d7989?fromPage=share&orientation=auto&deep_link_value=g3_game_15c98ab9-0c9d-4585-97f2-d0ea2f8d7989_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPeyJhleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 154,
+                title: "Ocean Explorer",
+                description: "Sakay ang iyong bangka at tuklasin ang karagatan.",
+                image: "https://picsum.photos/seed/game154/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/06a0c697-8c2f-4388-b2f6-4e2cb0d78537?fromPage=share&orientation=auto&deep_link_value=g3_game_06a0c697-8c2f-4388-b2f6-4e2cb0d78537_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPeyKVleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 155,
+                title: "City Builder",
+                description: "Magtayo ng iyong sariling lungsod.",
+                image: "https://picsum.photos/seed/game155/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/dc55f141-60ca-49ac-88c5-1fe93743a352?fromPage=share&orientation=auto&deep_link_value=g3_game_dc55f141-60ca-49ac-88c5-1fe93743a352_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey0FleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvs6HEh9aJFRqLMcWeE7YcuVjbI5Wku_nxBJR1jhCG9TiTzuD9v3PDUbA_yU_aem_yKZ1O9_oyllJ08NaW-6rgA"
+            },
+            {
+                id: 156,
+                title: "Racing Champions",
+                description: "Maging ang pinakamabilis na driver sa mundo.",
+                image: "https://picsum.photos/seed/game156/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/618a6344-6025-4b97-9cef-5c4246be6c03?fromPage=share&orientation=auto&deep_link_value=g3_game_618a6344-6025-4b97-9cef-5c4246be6c03_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey11leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA"
+            },
+            {
+                id: 157,
+                title: "Puzzle Master",
+                description: "Solve ang mga kumplikadong puzzle.",
+                image: "https://picsum.photos/seed/game157/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/e932640e-3604-42f0-8b88-d7464c1300d7?fromPage=share&orientation=auto&deep_link_value=g3_game_e932640e-3604-42f0-8b88-d7464c1300d7_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey2tleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 158,
+                title: "Zombie Survival",
+                description: "Mabuhay sa zombie apocalypse.",
+                image: "https://picsum.photos/seed/game158/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/926cffaa-c48e-4e15-9e3f-59e4e6cce54f?fromPage=share&orientation=auto&deep_link_value=g3_game_926cffaa-c48e-4e15-9e3f-59e4e6cce54f_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey3hleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 159,
+                title: "Farm Paradise",
+                description: "Magtanim at alagaan ang iyong sariling bukid.",
+                image: "https://picsum.photos/seed/game159/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/03f771ca-f030-4370-8f2c-d857e9364960?fromPage=share&orientation=auto&deep_link_value=g3_game_03f771ca-f030-4370-8f2c-d857e9364960_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey4tleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHm4rxSnaHiQEB2-5bfszafO0-79-ETj9AGKRXGW5RZiz-jq-_ox2O8-eaQk3_aem_RgC75PS807QV7USGIjW7hA"
+            },
+            {
+                id: 160,
+                title: "Warriors Legend",
+                description: "Maging isang legendayong warrior.",
+                image: "https://picsum.photos/seed/game160/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/be0681b7-b6c9-47b1-9cd5-de21c1256e22?fromPage=share&orientation=auto&deep_link_value=g3_game_be0681b7-b6c9-47b1-9cd5-de21c1256e22_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey6lleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 161,
+                title: "Mystery Detective",
+                description: "Solve ang mga misteryosong krimen.",
+                image: "https://picsum.photos/seed/game161/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/a9b0f0c9-6070-4901-bcec-558ee59ea049?fromPage=share&orientation=auto&deep_link_value=g3_game_a9b0f0c9-6070-4901-bcec-558ee59ea049_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey7tleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHo8umt7wBhaX3Vz_-8CtWLTzyRN2ZRT53GAF7tAA9BnF6iilTt_AIYT6nhUe_aem_Q9FEF2oPMkFnXhPX57PweA"
+            },
+            {
+                id: 162,
+                title: "Music Rhythm",
+                description: "Sumayaw sa ritmo ng musika.",
+                image: "https://picsum.photos/seed/game162/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/4767e6e0-3a11-4378-a3a4-c4d40acaa5fe?fromPage=share&orientation=auto&deep_link_value=g3_game_4767e6e0-3a11-4378-a3a4-c4d40acaa5fe_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPey-xleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHiklDx7ijHzoxqArV9Z9Gp1WEcOxF04Of07ashoguONR-wy3zB88RQ9NXTjP_aem_1LpZ7_UzXUUKAefYuN1k6A"
+            },
+            {
+                id: 163,
+                title: "Cooking Master",
+                description: "Maging isang master chef.",
+                image: "https://picsum.photos/seed/game163/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/de32df90-2375-4de1-9a11-017378bc4f38?fromPage=share&orientation=auto&deep_link_value=g3_game_de32df90-2375-4de1-9a11-017378bc4f38_5612237_sms&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPezApleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHhnF_nMXg_WQhMJs5YrO45uinCZh8I0WIsVTquepJpvT7djkYBmp0dnPd3j4_aem_jEqqr4CO-eiFm37Jc44Vhw"
+            },
+            {
+                id: 164,
+                title: "Card Battle",
+                description: "Maglaro ng strategic card battles.",
+                image: "https://picsum.photos/seed/game164/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/2b2efb1f-307c-4603-bead-26f8fd47eac1?fromPage=share&orientation=auto&deep_link_value=g3_game_2b2efb1f-307c-4603-bead-26f8fd47eac1_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPezBtleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkRCHw6dskdxGaFygkwTTnZKo5LCz4gCUW4-xuEKSVyQnv5mlAp3Y6-vRR1q_aem_PreGcgpLCrC-G5_UwqZtRQ"
+            },
+            {
+                id: 165,
+                title: "Sky Adventure",
+                description: "Lipad sa langit at tuklasin ang mga isla sa ulap.",
+                image: "https://picsum.photos/seed/game165/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/c8fa12e6-efdc-404b-9dfc-38d9d48dfc94?fromPage=share&orientation=auto&deep_link_value=g3_game_c8fa12e6-efdc-404b-9dfc-38d9d48dfc94_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPezCxleHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgU_JsOaVxREKldCVnBlk5moVou40aLlrSwfKqtQONfPxrUa9d601Lk6Vhao_aem_zUCopYhAUwVTdG_Rr6UpjA"
+            },
+            {
+                id: 166,
+                title: "Time Traveler",
+                description: "Maglakbay sa panahon at baguhin ang kasaysayan.",
+                image: "https://picsum.photos/seed/game166/200/200.jpg",
+                link: "https://v1.prod.sekai.chat/g3-game/my/7ad46cb5-4d3f-4131-be00-83be9b08072e?fromPage=share&orientation=auto&deep_link_value=g3_game_7ad46cb5-4d3f-4131-be00-83be9b08072e_5612237_messenger&af_referrer_uid=1768057441905-2746384&af_siteid=6504506653&pid=af_app_invites&af_referrer_customer_id=5612237&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoidGVtcG9yYXJ5X2dhbWUiLCJhcHBsaWNhbnRfaWQiOjU2MTIyMzcsImV4cCI6MTc2OTA5MzE3MX0.3ghI2jxNGR7OyYs1ehAv8ZzXUUX8ADttYfwm3rBFS3Q&expiresAt=1769093171&fbclid=IwY2xjawPezD1leHRuA2FlbQIxMABicmlkETFzeERMMHhRNzh0M25iWTlxc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHvGlf3SjJU6zLiojDtPhBeS3KSqn7tAsabz0TWhGeQA0ymcea8zX_9Se3Px1_aem__KTkgKUBGSsrrpPix7op-w"
+            }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            const gamesContainer = document.getElementById('games-container');
+            
+            // Populate the games table
+            games.forEach(game => {
+                const row = document.createElement('tr');
+                row.className = 'game-row';
+                
+                row.innerHTML = `
+                    <td class="game-number">${game.id}</td>
+                    <td><img src="${game.image}" alt="${game.title}" class="game-image"></td>
+                    <td>
+                        <div class="game-title">
+                            <a href="${game.link}" target="_blank" data-game-id="${game.id}" class="game-link">${game.title}</a>
+                        </div>
+                        <div class="game-description">${game.description}</div>
+                        <button class="play-button" data-game-id="${game.id}">Laruin</button>
+                        <div class="voice-controls">
+                            <button class="voice-button male-voice" data-game-id="${game.id}">Lalaki Boses</button>
+                            <button class="voice-button female-voice" data-game-id="${game.id}">Babae Boses</button>
+                        </div>
+                    </td>
+                `;
+                
+                gamesContainer.appendChild(row);
+            });
+            
+            // Add event listeners for voice buttons
+            document.querySelectorAll('.male-voice').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = this.getAttribute('data-game-id');
+                    const game = games.find(g => g.id == gameId);
+                    speakText(game.description, 'male');
+                });
+            });
+            
+            document.querySelectorAll('.female-voice').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = this.getAttribute('data-game-id');
+                    const game = games.find(g => g.id == gameId);
+                    speakText(game.description, 'female');
+                });
+            });
+            
+            // Add event listeners for game links
+            document.querySelectorAll('.game-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const gameId = this.getAttribute('data-game-id');
+                    const game = games.find(g => g.id == gameId);
+                    const linkUrl = this.getAttribute('href');
+                    
+                    // Speak the game title before opening the link
+                    speakText(`Bubuksan ang ${game.title}`, 'female', () => {
+                        window.open(linkUrl, '_blank');
+                    });
+                });
+            });
+            
+            // Add event listeners for play buttons
+            document.querySelectorAll('.play-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = this.getAttribute('data-game-id');
+                    const game = games.find(g => g.id == gameId);
+                    speakText(`Nagsisimula ang laro na ${game.title}`, 'male');
+                });
+            });
+            
+            // Add event listeners for game images
+            document.querySelectorAll('.game-image').forEach(image => {
+                image.addEventListener('click', function() {
+                    const gameId = this.closest('.game-row').querySelector('.game-link').getAttribute('data-game-id');
+                    const game = games.find(g => g.id == gameId);
+                    speakText(`Ito ang larawan ng ${game.title}`, 'female');
+                });
+            });
+        });
+        
+        // Text to speech function
+        function speakText(text, voiceGender, callback) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to Filipino
+            utterance.lang = 'tl-PH';
+            
+            // Get available voices
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Try to find a Filipino voice
+            let filipinoVoice = voices.find(voice => voice.lang.includes('fil') || voice.lang.includes('tl'));
+            
+            // If no Filipino voice is found, try to find an English voice with the specified gender
+            if (!filipinoVoice) {
+                if (voiceGender === 'male') {
+                    filipinoVoice = voices.find(voice => voice.name.includes('Male') || voice.name.includes('David') || voice.name.includes('Alex'));
+                } else {
+                    filipinoVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Karen') || voice.name.includes('Samantha'));
+                }
+            }
+            
+            // Set the voice if found
+            if (filipinoVoice) {
+                utterance.voice = filipinoVoice;
+            }
+            
+            // Set callback if provided
+            if (callback) {
+                utterance.onend = callback;
+            }
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Load voices when they become available
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = function() {
+                // Voices are loaded
+            };
+        }
+    </script>
+</body>
+</html>
